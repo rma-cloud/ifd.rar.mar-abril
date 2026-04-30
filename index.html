@@ -1,0 +1,645 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DADOS RAR - IFOOD</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        body {
+            font-family: 'Open Sans', sans-serif;
+            background-color: #f8fafc;
+        }
+        h1, h2, h3, .font-poppins {
+            font-family: 'Poppins', sans-serif;
+        }
+        .tab-active {
+            border-bottom: 3px solid #fbbf24;
+            color: #fbbf24;
+        }
+        .content-section {
+            display: none;
+        }
+        .content-section.active {
+            display: block;
+            animation: fadeIn 0.4s ease-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .stat-card {
+            transition: transform 0.2s;
+        }
+        .stat-card:hover {
+            transform: translateY(-2px);
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+    <!-- Cabeçalho -->
+    <header class="bg-[#003366] text-white sticky top-0 z-50 shadow-xl">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <div class="flex-shrink-0 flex items-center gap-3">
+                    <span class="font-poppins font-bold text-lg tracking-tight uppercase">DADOS RAR - IFOOD</span>
+                </div>
+                <nav class="hidden md:flex space-x-6 h-full items-center text-xs font-semibold uppercase tracking-wider">
+                    <button onclick="showSection('marco')" class="nav-btn tab-active px-2 py-7 transition-all" id="btn-marco">Março</button>
+                    <button onclick="showSection('abril')" class="nav-btn px-2 py-7 transition-all" id="btn-abril">Abril</button>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <main class="flex-grow">
+        
+        <!-- SECÇÃO: MARÇO -->
+        <section id="marco" class="content-section active">
+            <div class="bg-[#004080] text-white py-16">
+                <div class="max-w-7xl mx-auto px-4 text-center md:text-left">
+                    <h2 class="text-4xl font-bold mb-2">Março</h2>
+                    <p class="text-blue-100 flex items-center justify-center md:justify-start gap-2">
+                        <i class="fa-solid fa-calendar-days"></i> Resultados e Produtividade do Mês
+                    </p>
+                </div>
+            </div>
+            
+            <div class="max-w-7xl mx-auto px-4 py-12 space-y-8">
+                <!-- KPIs Principais -->
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                    <div class="bg-white p-6 rounded-2xl shadow-sm border-b-4 border-blue-600 stat-card">
+                        <p class="text-gray-400 text-xs font-bold uppercase mb-1">Taxa de Improcedência</p>
+                        <p class="text-3xl font-bold text-gray-800">80,5%</p>
+                        <p class="text-xs text-gray-400 mt-2">Cliente não tem meta</p>
+                    </div>
+                    <div class="bg-white p-6 rounded-2xl shadow-sm border-b-4 border-green-500 stat-card">
+                        <p class="text-gray-400 text-xs font-bold uppercase mb-1">Audiências Realizadas</p>
+                        <p class="text-3xl font-bold text-green-600">68</p>
+                        <p class="text-xs text-gray-400 mt-2">Por advogado: [vazio] | Correspondente: [vazio]</p>
+                    </div>
+                    <div class="bg-white p-6 rounded-2xl shadow-sm border-b-4 border-blue-400 stat-card">
+                        <p class="text-gray-400 text-xs font-bold uppercase mb-1">Base Ativa Total</p>
+                        <p class="text-3xl font-bold text-blue-500">1299</p>
+                        <p class="text-xs text-gray-400 mt-2">Houve migração: Sim, 9 processos</p>
+                    </div>
+                    <div class="bg-white p-6 rounded-2xl shadow-sm border-b-4 border-orange-400 stat-card">
+                        <p class="text-gray-400 text-xs font-bold uppercase mb-1">Relatórios do Cliente</p>
+                        <p class="text-3xl font-bold text-orange-600">02</p>
+                        <p class="text-xs text-gray-400 mt-2">Tipo: Subsídios, pagamento</p>
+                    </div>
+                </div>
+
+                <div class="grid md:grid-cols-3 gap-8">
+                    <!-- Processos Encerrados -->
+                    <div class="bg-white p-8 rounded-2xl shadow-sm md:col-span-1 border border-gray-100">
+                        <h3 class="text-lg font-bold mb-6 text-blue-900 border-l-4 border-yellow-400 pl-4">Processos Encerrados</h3>
+                        <ul class="space-y-4">
+                            <li class="flex justify-between items-center pb-2 border-b">
+                                <span class="text-gray-600">Favorável</span>
+                                <span class="text-xl font-bold text-green-600">105</span>
+                            </li>
+                            <li class="flex justify-between items-center pb-2 border-b">
+                                <span class="text-gray-600">Desfavorável</span>
+                                <span class="text-xl font-bold text-red-600">32</span>
+                            </li>
+                            <li class="flex justify-between items-center pb-2 border-b">
+                                <span class="text-gray-600">Acordo pré sentença</span>
+                                <span class="text-xl font-bold text-blue-600">02</span>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <!-- Base Ativa por Região -->
+                    <div class="bg-white p-8 rounded-2xl shadow-sm md:col-span-1 border border-gray-100">
+                        <h3 class="text-lg font-bold mb-6 text-blue-900 border-l-4 border-yellow-400 pl-4">Base Ativa por Região</h3>
+                        <ul class="space-y-3">
+                            <li class="flex justify-between"><span class="text-gray-600">Sudeste:</span> <span class="font-bold text-gray-800">1037</span></li>
+                            <li class="flex justify-between"><span class="text-gray-600">Nordeste:</span> <span class="font-bold text-gray-800">142</span></li>
+                            <li class="flex justify-between"><span class="text-gray-600">Sul:</span> <span class="font-bold text-gray-800">57</span></li>
+                            <li class="flex justify-between"><span class="text-gray-600">Norte:</span> <span class="font-bold text-gray-800">18</span></li>
+                        </ul>
+                        <div class="mt-4 text-xs text-gray-400">
+                            * Quantidade total migração: [vazio]<br>
+                            * Quantidade por região (migração): [vazio]
+                        </div>
+                    </div>
+
+                    <!-- Produtividade da Equipe -->
+                    <div class="bg-white p-8 rounded-2xl shadow-sm md:col-span-1 border border-gray-100">
+                        <h3 class="text-lg font-bold mb-6 text-blue-900 border-l-4 border-yellow-400 pl-4">Produtividade da Equipe</h3>
+                        
+                        <div class="mb-4">
+                            <p class="font-bold text-gray-800 uppercase text-sm mb-2">Igor</p>
+                            <div class="grid grid-cols-3 gap-2 text-center text-xs">
+                                <div class="bg-gray-50 p-2 rounded">
+                                    <span class="block text-gray-500">Prazo</span>
+                                    <span class="font-bold text-gray-800 text-lg">395</span>
+                                </div>
+                                <div class="bg-gray-50 p-2 rounded">
+                                    <span class="block text-gray-500">Compromisso</span>
+                                    <span class="font-bold text-gray-800 text-lg">569</span>
+                                </div>
+                                <div class="bg-blue-50 p-2 rounded">
+                                    <span class="block text-blue-800 font-bold">Total</span>
+                                    <span class="font-bold text-blue-900 text-lg">964</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div>
+                            <p class="font-bold text-gray-800 uppercase text-sm mb-2">Danielle</p>
+                            <div class="grid grid-cols-3 gap-2 text-center text-xs">
+                                <div class="bg-gray-50 p-2 rounded">
+                                    <span class="block text-gray-500">Prazo</span>
+                                    <span class="font-bold text-gray-800 text-lg">164</span>
+                                </div>
+                                <div class="bg-gray-50 p-2 rounded">
+                                    <span class="block text-gray-500">Compromisso</span>
+                                    <span class="font-bold text-gray-800 text-lg">3</span>
+                                </div>
+                                <div class="bg-blue-50 p-2 rounded">
+                                    <span class="block text-blue-800 font-bold">Total</span>
+                                    <span class="font-bold text-blue-900 text-lg">167</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Entradas dos Clientes no Mês -->
+                <div class="bg-white p-8 rounded-2xl shadow-sm border border-gray-100">
+                    <h3 class="text-lg font-bold mb-6 text-blue-900 border-l-4 border-yellow-400 pl-4">Nº de Entradas dos Clientes no Mês (Por Estados e Objetos)</h3>
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        
+                        <!-- Gráfico: Bloqueio de Driver -->
+                        <div class="bg-slate-50 p-5 rounded-xl border border-gray-100 flex flex-col h-80">
+                            <h4 class="font-semibold text-gray-800 mb-4 flex items-center gap-3">
+                                <div class="w-8 h-8 rounded-full bg-blue-100 text-blue-600 flex items-center justify-center shadow-sm">
+                                    <i class="fa-solid fa-id-card"></i>
+                                </div>
+                                Bloqueio de Driver
+                            </h4>
+                            <div class="overflow-y-auto custom-scrollbar pr-3 space-y-3 flex-grow">
+                                <div class="flex items-center gap-3 group"><span class="w-6 text-xs font-bold text-gray-500">SP</span><div class="flex-grow bg-white border border-gray-200 rounded-full h-2.5 overflow-hidden"><div class="bg-blue-500 h-2.5 rounded-full group-hover:bg-blue-600 transition-colors" style="width: 100%; min-width: 4px;"></div></div><span class="w-8 text-right text-xs font-bold text-gray-700">904</span></div>
+                                <div class="flex items-center gap-3 group"><span class="w-6 text-xs font-bold text-gray-500">RJ</span><div class="flex-grow bg-white border border-gray-200 rounded-full h-2.5 overflow-hidden"><div class="bg-blue-400 h-2.5 rounded-full group-hover:bg-blue-600 transition-colors" style="width: 7.8%; min-width: 4px;"></div></div><span class="w-8 text-right text-xs font-bold text-gray-700">71</span></div>
+                                <div class="flex items-center gap-3 group"><span class="w-6 text-xs font-bold text-gray-500">BA</span><div class="flex-grow bg-white border border-gray-200 rounded-full h-2.5 overflow-hidden"><div class="bg-blue-400 h-2.5 rounded-full group-hover:bg-blue-600 transition-colors" style="width: 5.6%; min-width: 4px;"></div></div><span class="w-8 text-right text-xs font-bold text-gray-700">51</span></div>
+                                <div class="flex items-center gap-3 group"><span class="w-6 text-xs font-bold text-gray-500">MG</span><div class="flex-grow bg-white border border-gray-200 rounded-full h-2.5 overflow-hidden"><div class="bg-blue-400 h-2.5 rounded-full group-hover:bg-blue-600 transition-colors" style="width: 3.3%; min-width: 4px;"></div></div><span class="w-8 text-right text-xs font-bold text-gray-700">30</span></div>
+                                <div class="flex items-center gap-3 group"><span class="w-6 text-xs font-bold text-gray-500">RS</span><div class="flex-grow bg-white border border-gray-200 rounded-full h-2.5 overflow-hidden"><div class="bg-blue-300 h-2.5 rounded-full group-hover:bg-blue-500 transition-colors" style="width: 2.2%; min-width: 4px;"></div></div><span class="w-8 text-right text-xs font-bold text-gray-700">20</span></div>
+                                <div class="flex items-center gap-3 group"><span class="w-6 text-xs font-bold text-gray-500">GO</span><div class="flex-grow bg-white border border-gray-200 rounded-full h-2.5 overflow-hidden"><div class="bg-blue-300 h-2.5 rounded-full group-hover:bg-blue-500 transition-colors" style="width: 1.6%; min-width: 4px;"></div></div><span class="w-8 text-right text-xs font-bold text-gray-700">15</span></div>
+                                <div class="flex items-center gap-3 group"><span class="w-6 text-xs font-bold text-gray-500">PR</span><div class="flex-grow bg-white border border-gray-200 rounded-full h-2.5 overflow-hidden"><div class="bg-blue-300 h-2.5 rounded-full group-hover:bg-blue-500 transition-colors" style="width: 1.6%; min-width: 4px;"></div></div><span class="w-8 text-right text-xs font-bold text-gray-700">15</span></div>
+                                <div class="flex items-center gap-3 group"><span class="w-6 text-xs font-bold text-gray-500">SC</span><div class="flex-grow bg-white border border-gray-200 rounded-full h-2.5 overflow-hidden"><div class="bg-blue-300 h-2.5 rounded-full group-hover:bg-blue-500 transition-colors" style="width: 1.4%; min-width: 4px;"></div></div><span class="w-8 text-right text-xs font-bold text-gray-700">13</span></div>
+                                <div class="flex items-center gap-3 group"><span class="w-6 text-xs font-bold text-gray-500">AL</span><div class="flex-grow bg-white border border-gray-200 rounded-full h-2.5 overflow-hidden"><div class="bg-blue-300 h-2.5 rounded-full group-hover:bg-blue-500 transition-colors" style="width: 1.1%; min-width: 4px;"></div></div><span class="w-8 text-right text-xs font-bold text-gray-700">10</span></div>
+                                <div class="flex items-center gap-3 group"><span class="w-6 text-xs font-bold text-gray-500">AM</span><div class="flex-grow bg-white border border-gray-200 rounded-full h-2.5 overflow-hidden"><div class="bg-blue-300 h-2.5 rounded-full group-hover:bg-blue-500 transition-colors" style="width: 1.1%; min-width: 4px;"></div></div><span class="w-8 text-right text-xs font-bold text-gray-700">10</span></div>
+                                <div class="flex items-center gap-3 group"><span class="w-6 text-xs font-bold text-gray-500">PE</span><div class="flex-grow bg-white border border-gray-200 rounded-full h-2.5 overflow-hidden"><div class="bg-blue-300 h-2.5 rounded-full group-hover:bg-blue-500 transition-colors" style="width: 1.1%; min-width: 4px;"></div></div><span class="w-8 text-right text-xs font-bold text-gray-700">10</span></div>
+                                <div class="flex items-center gap-3 group"><span class="w-6 text-xs font-bold text-gray-500">CE</span><div class="flex-grow bg-white border border-gray-200 rounded-full h-2.5 overflow-hidden"><div class="bg-blue-300 h-2.5 rounded-full group-hover:bg-blue-500 transition-colors" style="width: 1.1%; min-width: 4px;"></div></div><span class="w-8 text-right text-xs font-bold text-gray-700">10</span></div>
+                                <div class="flex items-center gap-3 group"><span class="w-6 text-xs font-bold text-gray-500">MS</span><div class="flex-grow bg-white border border-gray-200 rounded-full h-2.5 overflow-hidden"><div class="bg-blue-200 h-2.5 rounded-full group-hover:bg-blue-400 transition-colors" style="width: 0.8%; min-width: 4px;"></div></div><span class="w-8 text-right text-xs font-bold text-gray-700">8</span></div>
+                                <div class="flex items-center gap-3 group"><span class="w-6 text-xs font-bold text-gray-500">ES</span><div class="flex-grow bg-white border border-gray-200 rounded-full h-2.5 overflow-hidden"><div class="bg-blue-200 h-2.5 rounded-full group-hover:bg-blue-400 transition-colors" style="width: 0.8%; min-width: 4px;"></div></div><span class="w-8 text-right text-xs font-bold text-gray-700">8</span></div>
+                                <div class="flex items-center gap-3 group"><span class="w-6 text-xs font-bold text-gray-500">RN</span><div class="flex-grow bg-white border border-gray-200 rounded-full h-2.5 overflow-hidden"><div class="bg-blue-200 h-2.5 rounded-full group-hover:bg-blue-400 transition-colors" style="width: 0.7%; min-width: 4px;"></div></div><span class="w-8 text-right text-xs font-bold text-gray-700">7</span></div>
+                                <div class="flex items-center gap-3 group"><span class="w-6 text-xs font-bold text-gray-500">MA</span><div class="flex-grow bg-white border border-gray-200 rounded-full h-2.5 overflow-hidden"><div class="bg-blue-200 h-2.5 rounded-full group-hover:bg-blue-400 transition-colors" style="width: 0.7%; min-width: 4px;"></div></div><span class="w-8 text-right text-xs font-bold text-gray-700">7</span></div>
+                                <div class="flex items-center gap-3 group"><span class="w-6 text-xs font-bold text-gray-500">PA</span><div class="flex-grow bg-white border border-gray-200 rounded-full h-2.5 overflow-hidden"><div class="bg-blue-200 h-2.5 rounded-full group-hover:bg-blue-400 transition-colors" style="width: 0.6%; min-width: 4px;"></div></div><span class="w-8 text-right text-xs font-bold text-gray-700">6</span></div>
+                                <div class="flex items-center gap-3 group"><span class="w-6 text-xs font-bold text-gray-500">MT</span><div class="flex-grow bg-white border border-gray-200 rounded-full h-2.5 overflow-hidden"><div class="bg-blue-200 h-2.5 rounded-full group-hover:bg-blue-400 transition-colors" style="width: 0.5%; min-width: 4px;"></div></div><span class="w-8 text-right text-xs font-bold text-gray-700">5</span></div>
+                                <div class="flex items-center gap-3 group"><span class="w-6 text-xs font-bold text-gray-500">DF</span><div class="flex-grow bg-white border border-gray-200 rounded-full h-2.5 overflow-hidden"><div class="bg-blue-200 h-2.5 rounded-full group-hover:bg-blue-400 transition-colors" style="width: 0.5%; min-width: 4px;"></div></div><span class="w-8 text-right text-xs font-bold text-gray-700">5</span></div>
+                                <div class="flex items-center gap-3 group"><span class="w-6 text-xs font-bold text-gray-500">PI</span><div class="flex-grow bg-white border border-gray-200 rounded-full h-2.5 overflow-hidden"><div class="bg-blue-200 h-2.5 rounded-full group-hover:bg-blue-400 transition-colors" style="width: 0.5%; min-width: 4px;"></div></div><span class="w-8 text-right text-xs font-bold text-gray-700">5</span></div>
+                                <div class="flex items-center gap-3 group"><span class="w-6 text-xs font-bold text-gray-500">AC</span><div class="flex-grow bg-white border border-gray-200 rounded-full h-2.5 overflow-hidden"><div class="bg-blue-200 h-2.5 rounded-full group-hover:bg-blue-400 transition-colors" style="width: 0.3%; min-width: 4px;"></div></div><span class="w-8 text-right text-xs font-bold text-gray-700">3</span></div>
+                                <div class="flex items-center gap-3 group"><span class="w-6 text-xs font-bold text-gray-500">PB</span><div class="flex-grow bg-white border border-gray-200 rounded-full h-2.5 overflow-hidden"><div class="bg-blue-200 h-2.5 rounded-full group-hover:bg-blue-400 transition-colors" style="width: 0.2%; min-width: 4px;"></div></div><span class="w-8 text-right text-xs font-bold text-gray-700">2</span></div>
+                                <div class="flex items-center gap-3 group"><span class="w-6 text-xs font-bold text-gray-500">RO</span><div class="flex-grow bg-white border border-gray-200 rounded-full h-2.5 overflow-hidden"><div class="bg-blue-200 h-2.5 rounded-full group-hover:bg-blue-400 transition-colors" style="width: 0.1%; min-width: 4px;"></div></div><span class="w-8 text-right text-xs font-bold text-gray-700">1</span></div>
+                                <div class="flex items-center gap-3 group"><span class="w-6 text-xs font-bold text-gray-500">TO</span><div class="flex-grow bg-white border border-gray-200 rounded-full h-2.5 overflow-hidden"><div class="bg-blue-200 h-2.5 rounded-full group-hover:bg-blue-400 transition-colors" style="width: 0.1%; min-width: 4px;"></div></div><span class="w-8 text-right text-xs font-bold text-gray-700">1</span></div>
+                            </div>
+                        </div>
+
+                        <!-- Gráfico: Bloqueio de Restaurante -->
+                        <div class="bg-slate-50 p-5 rounded-xl border border-gray-100 flex flex-col h-80">
+                            <h4 class="font-semibold text-gray-800 mb-4 flex items-center gap-3">
+                                <div class="w-8 h-8 rounded-full bg-orange-100 text-orange-600 flex items-center justify-center shadow-sm">
+                                    <i class="fa-solid fa-store"></i>
+                                </div>
+                                Bloqueio de Restaurante
+                            </h4>
+                            <div class="overflow-y-auto custom-scrollbar pr-3 space-y-3 flex-grow">
+                                <div class="flex items-center gap-3 group"><span class="w-6 text-xs font-bold text-gray-500">SP</span><div class="flex-grow bg-white border border-gray-200 rounded-full h-2.5 overflow-hidden"><div class="bg-orange-500 h-2.5 rounded-full group-hover:bg-orange-600 transition-colors" style="width: 100%; min-width: 4px;"></div></div><span class="w-8 text-right text-xs font-bold text-gray-700">50</span></div>
+                                <div class="flex items-center gap-3 group"><span class="w-6 text-xs font-bold text-gray-500">RJ</span><div class="flex-grow bg-white border border-gray-200 rounded-full h-2.5 overflow-hidden"><div class="bg-orange-400 h-2.5 rounded-full group-hover:bg-orange-600 transition-colors" style="width: 40%; min-width: 4px;"></div></div><span class="w-8 text-right text-xs font-bold text-gray-700">20</span></div>
+                                <div class="flex items-center gap-3 group"><span class="w-6 text-xs font-bold text-gray-500">BA</span><div class="flex-grow bg-white border border-gray-200 rounded-full h-2.5 overflow-hidden"><div class="bg-orange-300 h-2.5 rounded-full group-hover:bg-orange-500 transition-colors" style="width: 20%; min-width: 4px;"></div></div><span class="w-8 text-right text-xs font-bold text-gray-700">10</span></div>
+                                <div class="flex items-center gap-3 group"><span class="w-6 text-xs font-bold text-gray-500">MG</span><div class="flex-grow bg-white border border-gray-200 rounded-full h-2.5 overflow-hidden"><div class="bg-orange-300 h-2.5 rounded-full group-hover:bg-orange-500 transition-colors" style="width: 14%; min-width: 4px;"></div></div><span class="w-8 text-right text-xs font-bold text-gray-700">7</span></div>
+                                <div class="flex items-center gap-3 group"><span class="w-6 text-xs font-bold text-gray-500">GO</span><div class="flex-grow bg-white border border-gray-200 rounded-full h-2.5 overflow-hidden"><div class="bg-orange-200 h-2.5 rounded-full group-hover:bg-orange-400 transition-colors" style="width: 10%; min-width: 4px;"></div></div><span class="w-8 text-right text-xs font-bold text-gray-700">5</span></div>
+                                <div class="flex items-center gap-3 group"><span class="w-6 text-xs font-bold text-gray-500">CE</span><div class="flex-grow bg-white border border-gray-200 rounded-full h-2.5 overflow-hidden"><div class="bg-orange-200 h-2.5 rounded-full group-hover:bg-orange-400 transition-colors" style="width: 10%; min-width: 4px;"></div></div><span class="w-8 text-right text-xs font-bold text-gray-700">5</span></div>
+                                <div class="flex items-center gap-3 group"><span class="w-6 text-xs font-bold text-gray-500">PB</span><div class="flex-grow bg-white border border-gray-200 rounded-full h-2.5 overflow-hidden"><div class="bg-orange-200 h-2.5 rounded-full group-hover:bg-orange-400 transition-colors" style="width: 10%; min-width: 4px;"></div></div><span class="w-8 text-right text-xs font-bold text-gray-700">5</span></div>
+                                <div class="flex items-center gap-3 group"><span class="w-6 text-xs font-bold text-gray-500">SE</span><div class="flex-grow bg-white border border-gray-200 rounded-full h-2.5 overflow-hidden"><div class="bg-orange-200 h-2.5 rounded-full group-hover:bg-orange-400 transition-colors" style="width: 10%; min-width: 4px;"></div></div><span class="w-8 text-right text-xs font-bold text-gray-700">5</span></div>
+                                <div class="flex items-center gap-3 group"><span class="w-6 text-xs font-bold text-gray-500">RS</span><div class="flex-grow bg-white border border-gray-200 rounded-full h-2.5 overflow-hidden"><div class="bg-orange-200 h-2.5 rounded-full group-hover:bg-orange-400 transition-colors" style="width: 10%; min-width: 4px;"></div></div><span class="w-8 text-right text-xs font-bold text-gray-700">5</span></div>
+                                <div class="flex items-center gap-3 group"><span class="w-6 text-xs font-bold text-gray-500">PR</span><div class="flex-grow bg-white border border-gray-200 rounded-full h-2.5 overflow-hidden"><div class="bg-orange-200 h-2.5 rounded-full group-hover:bg-orange-400 transition-colors" style="width: 10%; min-width: 4px;"></div></div><span class="w-8 text-right text-xs font-bold text-gray-700">5</span></div>
+                                <div class="flex items-center gap-3 group"><span class="w-6 text-xs font-bold text-gray-500">PE</span><div class="flex-grow bg-white border border-gray-200 rounded-full h-2.5 overflow-hidden"><div class="bg-orange-200 h-2.5 rounded-full group-hover:bg-orange-400 transition-colors" style="width: 10%; min-width: 4px;"></div></div><span class="w-8 text-right text-xs font-bold text-gray-700">5</span></div>
+                                <div class="flex items-center gap-3 group"><span class="w-6 text-xs font-bold text-gray-500">AM</span><div class="flex-grow bg-white border border-gray-200 rounded-full h-2.5 overflow-hidden"><div class="bg-orange-200 h-2.5 rounded-full group-hover:bg-orange-400 transition-colors" style="width: 8%; min-width: 4px;"></div></div><span class="w-8 text-right text-xs font-bold text-gray-700">4</span></div>
+                                <div class="flex items-center gap-3 group"><span class="w-6 text-xs font-bold text-gray-500">DF</span><div class="flex-grow bg-white border border-gray-200 rounded-full h-2.5 overflow-hidden"><div class="bg-orange-100 h-2.5 rounded-full group-hover:bg-orange-300 transition-colors" style="width: 4%; min-width: 4px;"></div></div><span class="w-8 text-right text-xs font-bold text-gray-700">2</span></div>
+                                <div class="flex items-center gap-3 group"><span class="w-6 text-xs font-bold text-gray-500">ES</span><div class="flex-grow bg-white border border-gray-200 rounded-full h-2.5 overflow-hidden"><div class="bg-orange-100 h-2.5 rounded-full group-hover:bg-orange-300 transition-colors" style="width: 4%; min-width: 4px;"></div></div><span class="w-8 text-right text-xs font-bold text-gray-700">2</span></div>
+                            </div>
+                        </div>
+
+                        <!-- Gráfico: Problemas com entrega -->
+                        <div class="bg-slate-50 p-5 rounded-xl border border-gray-100 flex flex-col h-80">
+                            <h4 class="font-semibold text-gray-800 mb-4 flex items-center gap-3">
+                                <div class="w-8 h-8 rounded-full bg-green-100 text-green-600 flex items-center justify-center shadow-sm">
+                                    <i class="fa-solid fa-motorcycle"></i>
+                                </div>
+                                Problemas com entrega
+                            </h4>
+                            <div class="overflow-y-auto custom-scrollbar pr-3 space-y-3 flex-grow">
+                                <div class="flex items-center gap-3 group"><span class="w-6 text-xs font-bold text-gray-500">SP</span><div class="flex-grow bg-white border border-gray-200 rounded-full h-2.5 overflow-hidden"><div class="bg-green-500 h-2.5 rounded-full group-hover:bg-green-600 transition-colors" style="width: 100%; min-width: 4px;"></div></div><span class="w-8 text-right text-xs font-bold text-gray-700">50</span></div>
+                                <div class="flex items-center gap-3 group"><span class="w-6 text-xs font-bold text-gray-500">BA</span><div class="flex-grow bg-white border border-gray-200 rounded-full h-2.5 overflow-hidden"><div class="bg-green-400 h-2.5 rounded-full group-hover:bg-green-600 transition-colors" style="width: 20%; min-width: 4px;"></div></div><span class="w-8 text-right text-xs font-bold text-gray-700">10</span></div>
+                                <div class="flex items-center gap-3 group"><span class="w-6 text-xs font-bold text-gray-500">RJ</span><div class="flex-grow bg-white border border-gray-200 rounded-full h-2.5 overflow-hidden"><div class="bg-green-400 h-2.5 rounded-full group-hover:bg-green-600 transition-colors" style="width: 20%; min-width: 4px;"></div></div><span class="w-8 text-right text-xs font-bold text-gray-700">10</span></div>
+                                <div class="flex items-center gap-3 group"><span class="w-6 text-xs font-bold text-gray-500">MG</span><div class="flex-grow bg-white border border-gray-200 rounded-full h-2.5 overflow-hidden"><div class="bg-green-300 h-2.5 rounded-full group-hover:bg-green-500 transition-colors" style="width: 10%; min-width: 4px;"></div></div><span class="w-8 text-right text-xs font-bold text-gray-700">5</span></div>
+                                <div class="flex items-center gap-3 group"><span class="w-6 text-xs font-bold text-gray-500">CE</span><div class="flex-grow bg-white border border-gray-200 rounded-full h-2.5 overflow-hidden"><div class="bg-green-300 h-2.5 rounded-full group-hover:bg-green-500 transition-colors" style="width: 10%; min-width: 4px;"></div></div><span class="w-8 text-right text-xs font-bold text-gray-700">5</span></div>
+                                <div class="flex items-center gap-3 group"><span class="w-6 text-xs font-bold text-gray-500">RS</span><div class="flex-grow bg-white border border-gray-200 rounded-full h-2.5 overflow-hidden"><div class="bg-green-300 h-2.5 rounded-full group-hover:bg-green-500 transition-colors" style="width: 10%; min-width: 4px;"></div></div><span class="w-8 text-right text-xs font-bold text-gray-700">5</span></div>
+                                <div class="flex items-center gap-3 group"><span class="w-6 text-xs font-bold text-gray-500">PR</span><div class="flex-grow bg-white border border-gray-200 rounded-full h-2.5 overflow-hidden"><div class="bg-green-200 h-2.5 rounded-full group-hover:bg-green-400 transition-colors" style="width: 6%; min-width: 4px;"></div></div><span class="w-8 text-right text-xs font-bold text-gray-700">3</span></div>
+                                <div class="flex items-center gap-3 group"><span class="w-6 text-xs font-bold text-gray-500">GO</span><div class="flex-grow bg-white border border-gray-200 rounded-full h-2.5 overflow-hidden"><div class="bg-green-200 h-2.5 rounded-full group-hover:bg-green-400 transition-colors" style="width: 4%; min-width: 4px;"></div></div><span class="w-8 text-right text-xs font-bold text-gray-700">2</span></div>
+                                <div class="flex items-center gap-3 group"><span class="w-6 text-xs font-bold text-gray-500">PE</span><div class="flex-grow bg-white border border-gray-200 rounded-full h-2.5 overflow-hidden"><div class="bg-green-200 h-2.5 rounded-full group-hover:bg-green-400 transition-colors" style="width: 4%; min-width: 4px;"></div></div><span class="w-8 text-right text-xs font-bold text-gray-700">2</span></div>
+                            </div>
+                        </div>
+
+                        <!-- Gráfico: Seguro -->
+                        <div class="bg-slate-50 p-5 rounded-xl border border-gray-100 flex flex-col h-80">
+                            <h4 class="font-semibold text-gray-800 mb-4 flex items-center gap-3">
+                                <div class="w-8 h-8 rounded-full bg-purple-100 text-purple-600 flex items-center justify-center shadow-sm">
+                                    <i class="fa-solid fa-shield-halved"></i>
+                                </div>
+                                Seguro
+                            </h4>
+                            <div class="overflow-y-auto custom-scrollbar pr-3 space-y-3 flex-grow">
+                                <div class="flex items-center gap-3 group"><span class="w-6 text-xs font-bold text-gray-500">SP</span><div class="flex-grow bg-white border border-gray-200 rounded-full h-2.5 overflow-hidden"><div class="bg-purple-500 h-2.5 rounded-full group-hover:bg-purple-600 transition-colors" style="width: 100%; min-width: 4px;"></div></div><span class="w-8 text-right text-xs font-bold text-gray-700">50</span></div>
+                                <div class="flex items-center gap-3 group"><span class="w-6 text-xs font-bold text-gray-500">BA</span><div class="flex-grow bg-white border border-gray-200 rounded-full h-2.5 overflow-hidden"><div class="bg-purple-400 h-2.5 rounded-full group-hover:bg-purple-600 transition-colors" style="width: 20%; min-width: 4px;"></div></div><span class="w-8 text-right text-xs font-bold text-gray-700">10</span></div>
+                                <div class="flex items-center gap-3 group"><span class="w-6 text-xs font-bold text-gray-500">RJ</span><div class="flex-grow bg-white border border-gray-200 rounded-full h-2.5 overflow-hidden"><div class="bg-purple-400 h-2.5 rounded-full group-hover:bg-purple-600 transition-colors" style="width: 20%; min-width: 4px;"></div></div><span class="w-8 text-right text-xs font-bold text-gray-700">10</span></div>
+                                <div class="flex items-center gap-3 group"><span class="w-6 text-xs font-bold text-gray-500">MG</span><div class="flex-grow bg-white border border-gray-200 rounded-full h-2.5 overflow-hidden"><div class="bg-purple-300 h-2.5 rounded-full group-hover:bg-purple-500 transition-colors" style="width: 10%; min-width: 4px;"></div></div><span class="w-8 text-right text-xs font-bold text-gray-700">5</span></div>
+                                <div class="flex items-center gap-3 group"><span class="w-6 text-xs font-bold text-gray-500">CE</span><div class="flex-grow bg-white border border-gray-200 rounded-full h-2.5 overflow-hidden"><div class="bg-purple-300 h-2.5 rounded-full group-hover:bg-purple-500 transition-colors" style="width: 10%; min-width: 4px;"></div></div><span class="w-8 text-right text-xs font-bold text-gray-700">5</span></div>
+                                <div class="flex items-center gap-3 group"><span class="w-6 text-xs font-bold text-gray-500">ES</span><div class="flex-grow bg-white border border-gray-200 rounded-full h-2.5 overflow-hidden"><div class="bg-purple-200 h-2.5 rounded-full group-hover:bg-purple-400 transition-colors" style="width: 2%; min-width: 4px;"></div></div><span class="w-8 text-right text-xs font-bold text-gray-700">1</span></div>
+                                <div class="flex items-center gap-3 group"><span class="w-6 text-xs font-bold text-gray-500">RS</span><div class="flex-grow bg-white border border-gray-200 rounded-full h-2.5 overflow-hidden"><div class="bg-purple-200 h-2.5 rounded-full group-hover:bg-purple-400 transition-colors" style="width: 2%; min-width: 4px;"></div></div><span class="w-8 text-right text-xs font-bold text-gray-700">1</span></div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+                <!-- Outros Dados e Equipe -->
+                <div class="grid md:grid-cols-2 gap-8">
+                    <!-- Informações Adicionais -->
+                    <div class="bg-white p-8 rounded-2xl shadow-sm border border-gray-100">
+                        <h3 class="text-lg font-bold mb-4 text-blue-900 border-l-4 border-yellow-400 pl-4">Informações Adicionais</h3>
+                        <ul class="space-y-4 text-sm text-gray-600">
+                            <li class="bg-gray-50 p-3 rounded">
+                                <span class="font-bold text-gray-800 block mb-1">Sustentação Oral</span>
+                                TOTAL: 0 = Não tivemos em março
+                            </li>
+                            <li class="bg-gray-50 p-3 rounded">
+                                <span class="font-bold text-gray-800 block mb-1">Estado / Quantidade (Branco)</span>
+                                BA, SP, MA, PE, RJ, PB, MG, ES,
+                            </li>
+                            <li class="bg-gray-50 p-3 rounded">
+                                <span class="font-bold text-gray-800 block mb-1">Quantidade por objetos (Branco)</span>
+                                EX: Objeto x: | Objeto Y:
+                            </li>
+                        </ul>
+                    </div>
+
+                    <!-- Equipe e RH -->
+                    <div class="bg-white p-8 rounded-2xl shadow-sm border border-gray-100">
+                        <h3 class="text-lg font-bold mb-4 text-blue-900 border-l-4 border-yellow-400 pl-4">Equipe e RH</h3>
+                        <div class="space-y-4 text-sm text-gray-600">
+                            <div>
+                                <span class="font-bold text-gray-800 block mb-2">Organograma da Equipe:</span>
+                                <ul class="list-disc pl-5 space-y-1">
+                                    <li>Silvio – Coordenador</li>
+                                    <li>Igor – Liderança</li>
+                                    <li>Danielle – Advogada</li>
+                                    <li>Josimar - Estagiário</li>
+                                </ul>
+                            </div>
+                            <div class="pt-2 border-t">
+                                <span class="font-bold text-gray-800 block mb-1">Turnover:</span>
+                                Sem saídas
+                            </div>
+                            <div class="pt-2 border-t">
+                                <span class="font-bold text-gray-800 block mb-1">Pessoas em Treinamento / Tempo de Novatos:</span>
+                                Advogado – 2 meses
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- SECÇÃO: ABRIL -->
+        <section id="abril" class="content-section">
+            <div class="bg-slate-800 text-white py-16">
+                <div class="max-w-7xl mx-auto px-4 text-center md:text-left">
+                    <h2 class="text-4xl font-bold mb-2">Abril</h2>
+                    <p class="text-slate-400 flex items-center justify-center md:justify-start gap-2">
+                        <i class="fa-solid fa-calendar-days"></i> Resultados e Produtividade do Mês
+                    </p>
+                </div>
+            </div>
+            
+            <div class="max-w-7xl mx-auto px-4 py-12 space-y-8">
+                <!-- KPIs Principais -->
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                    <div class="bg-white p-6 rounded-2xl shadow-sm border-b-4 border-blue-600 stat-card">
+                        <p class="text-gray-400 text-xs font-bold uppercase mb-1">Taxa de Improcedência</p>
+                        <p class="text-3xl font-bold text-gray-800">73,8%</p>
+                        <p class="text-xs text-gray-400 mt-2">Cliente não tem meta</p>
+                    </div>
+                    <div class="bg-white p-6 rounded-2xl shadow-sm border-b-4 border-green-500 stat-card">
+                        <p class="text-gray-400 text-xs font-bold uppercase mb-1">Audiências Realizadas</p>
+                        <p class="text-3xl font-bold text-green-600">73</p>
+                        <p class="text-xs text-gray-400 mt-2">Por advogado: [vazio] | Correspondente: [vazio]</p>
+                    </div>
+                    <div class="bg-white p-6 rounded-2xl shadow-sm border-b-4 border-blue-400 stat-card">
+                        <p class="text-gray-400 text-xs font-bold uppercase mb-1">Base Ativa Total</p>
+                        <p class="text-3xl font-bold text-blue-500">1792</p>
+                        <p class="text-xs text-gray-400 mt-2">Houve migração: Não.</p>
+                    </div>
+                    <div class="bg-white p-6 rounded-2xl shadow-sm border-b-4 border-orange-400 stat-card">
+                        <p class="text-gray-400 text-xs font-bold uppercase mb-1">Relatórios do Cliente</p>
+                        <p class="text-3xl font-bold text-orange-600">02</p>
+                        <p class="text-xs text-gray-400 mt-2">Tipo: Subsídios, pagamento</p>
+                    </div>
+                </div>
+
+                <div class="grid md:grid-cols-3 gap-8">
+                    <!-- Processos Encerrados -->
+                    <div class="bg-white p-8 rounded-2xl shadow-sm md:col-span-1 border border-gray-100">
+                        <h3 class="text-lg font-bold mb-6 text-slate-800 border-l-4 border-slate-400 pl-4">Processos Encerrados</h3>
+                        <ul class="space-y-4">
+                            <li class="flex justify-between items-center pb-2 border-b">
+                                <span class="text-gray-600">Favorável</span>
+                                <span class="text-xl font-bold text-green-600">114</span>
+                            </li>
+                            <li class="flex justify-between items-center pb-2 border-b">
+                                <span class="text-gray-600">Desfavorável</span>
+                                <span class="text-xl font-bold text-red-600">42</span>
+                            </li>
+                            <li class="flex justify-between items-center pb-2 border-b">
+                                <span class="text-gray-600">Acordo pré sentença</span>
+                                <span class="text-xl font-bold text-blue-600">2 acordos</span>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <!-- Base Ativa por Região -->
+                    <div class="bg-white p-8 rounded-2xl shadow-sm md:col-span-1 border border-gray-100">
+                        <h3 class="text-lg font-bold mb-6 text-slate-800 border-l-4 border-slate-400 pl-4">Base Ativa por Região</h3>
+                        <ul class="space-y-3">
+                            <li class="flex justify-between"><span class="text-gray-600">Sudeste:</span> <span class="font-bold text-gray-800">1463</span></li>
+                            <li class="flex justify-between"><span class="text-gray-600">Nordeste:</span> <span class="font-bold text-gray-800">184</span></li>
+                            <li class="flex justify-between"><span class="text-gray-600">Sul:</span> <span class="font-bold text-gray-800">74</span></li>
+                            <li class="flex justify-between"><span class="text-gray-600">Centro Oeste:</span> <span class="font-bold text-gray-800">44</span></li>
+                            <li class="flex justify-between"><span class="text-gray-600">Norte:</span> <span class="font-bold text-gray-800">21</span></li>
+                        </ul>
+                        <div class="mt-4 text-xs text-gray-400">
+                            * Quantidade total migração: [vazio]<br>
+                            * Quantidade por região (migração): [vazio]
+                        </div>
+                    </div>
+
+                    <!-- Produtividade da Equipe -->
+                    <div class="bg-white p-8 rounded-2xl shadow-sm md:col-span-1 border border-gray-100">
+                        <h3 class="text-lg font-bold mb-6 text-slate-800 border-l-4 border-slate-400 pl-4">Produtividade da Equipe</h3>
+                        
+                        <div class="mb-4">
+                            <p class="font-bold text-gray-800 uppercase text-sm mb-2">Igor</p>
+                            <div class="grid grid-cols-3 gap-2 text-center text-xs">
+                                <div class="bg-gray-50 p-2 rounded">
+                                    <span class="block text-gray-500">Prazo</span>
+                                    <span class="font-bold text-gray-800 text-lg">124</span>
+                                </div>
+                                <div class="bg-gray-50 p-2 rounded">
+                                    <span class="block text-gray-500">Compromisso</span>
+                                    <span class="font-bold text-gray-800 text-lg">450</span>
+                                </div>
+                                <div class="bg-slate-100 p-2 rounded">
+                                    <span class="block text-slate-800 font-bold">Total</span>
+                                    <span class="font-bold text-slate-900 text-lg">574</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div>
+                            <p class="font-bold text-gray-800 uppercase text-sm mb-2">Danielle</p>
+                            <div class="grid grid-cols-3 gap-2 text-center text-xs">
+                                <div class="bg-gray-50 p-2 rounded">
+                                    <span class="block text-gray-500">Prazo</span>
+                                    <span class="font-bold text-gray-800 text-lg">118</span>
+                                </div>
+                                <div class="bg-gray-50 p-2 rounded">
+                                    <span class="block text-gray-500">Compromisso</span>
+                                    <span class="font-bold text-gray-800 text-lg">5</span>
+                                </div>
+                                <div class="bg-slate-100 p-2 rounded">
+                                    <span class="block text-slate-800 font-bold">Total</span>
+                                    <span class="font-bold text-slate-900 text-lg">123</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Entradas dos Clientes no Mês -->
+                <div class="bg-white p-8 rounded-2xl shadow-sm border border-gray-100">
+                    <h3 class="text-lg font-bold mb-6 text-slate-800 border-l-4 border-slate-400 pl-4">Nº de Entradas dos Clientes no Mês (Por Estados e Objetos)</h3>
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        
+                        <!-- Gráfico: Bloqueio de Driver -->
+                        <div class="bg-slate-50 p-5 rounded-xl border border-gray-100 flex flex-col h-80">
+                            <h4 class="font-semibold text-gray-800 mb-4 flex items-center gap-3">
+                                <div class="w-8 h-8 rounded-full bg-blue-100 text-blue-600 flex items-center justify-center shadow-sm">
+                                    <i class="fa-solid fa-id-card"></i>
+                                </div>
+                                Bloqueio de Driver
+                            </h4>
+                            <div class="overflow-y-auto custom-scrollbar pr-3 space-y-3 flex-grow">
+                                <div class="flex items-center gap-3 group"><span class="w-6 text-xs font-bold text-gray-500">SP</span><div class="flex-grow bg-white border border-gray-200 rounded-full h-2.5 overflow-hidden"><div class="bg-blue-500 h-2.5 rounded-full group-hover:bg-blue-600 transition-colors" style="width: 100%; min-width: 4px;"></div></div><span class="w-8 text-right text-xs font-bold text-gray-700">904</span></div>
+                                <div class="flex items-center gap-3 group"><span class="w-6 text-xs font-bold text-gray-500">RJ</span><div class="flex-grow bg-white border border-gray-200 rounded-full h-2.5 overflow-hidden"><div class="bg-blue-400 h-2.5 rounded-full group-hover:bg-blue-600 transition-colors" style="width: 7.8%; min-width: 4px;"></div></div><span class="w-8 text-right text-xs font-bold text-gray-700">71</span></div>
+                                <div class="flex items-center gap-3 group"><span class="w-6 text-xs font-bold text-gray-500">BA</span><div class="flex-grow bg-white border border-gray-200 rounded-full h-2.5 overflow-hidden"><div class="bg-blue-400 h-2.5 rounded-full group-hover:bg-blue-600 transition-colors" style="width: 5.6%; min-width: 4px;"></div></div><span class="w-8 text-right text-xs font-bold text-gray-700">51</span></div>
+                                <div class="flex items-center gap-3 group"><span class="w-6 text-xs font-bold text-gray-500">MG</span><div class="flex-grow bg-white border border-gray-200 rounded-full h-2.5 overflow-hidden"><div class="bg-blue-400 h-2.5 rounded-full group-hover:bg-blue-600 transition-colors" style="width: 3.3%; min-width: 4px;"></div></div><span class="w-8 text-right text-xs font-bold text-gray-700">30</span></div>
+                                <div class="flex items-center gap-3 group"><span class="w-6 text-xs font-bold text-gray-500">RS</span><div class="flex-grow bg-white border border-gray-200 rounded-full h-2.5 overflow-hidden"><div class="bg-blue-300 h-2.5 rounded-full group-hover:bg-blue-500 transition-colors" style="width: 2.2%; min-width: 4px;"></div></div><span class="w-8 text-right text-xs font-bold text-gray-700">20</span></div>
+                                <div class="flex items-center gap-3 group"><span class="w-6 text-xs font-bold text-gray-500">GO</span><div class="flex-grow bg-white border border-gray-200 rounded-full h-2.5 overflow-hidden"><div class="bg-blue-300 h-2.5 rounded-full group-hover:bg-blue-500 transition-colors" style="width: 1.6%; min-width: 4px;"></div></div><span class="w-8 text-right text-xs font-bold text-gray-700">15</span></div>
+                                <div class="flex items-center gap-3 group"><span class="w-6 text-xs font-bold text-gray-500">PR</span><div class="flex-grow bg-white border border-gray-200 rounded-full h-2.5 overflow-hidden"><div class="bg-blue-300 h-2.5 rounded-full group-hover:bg-blue-500 transition-colors" style="width: 1.6%; min-width: 4px;"></div></div><span class="w-8 text-right text-xs font-bold text-gray-700">15</span></div>
+                                <div class="flex items-center gap-3 group"><span class="w-6 text-xs font-bold text-gray-500">SC</span><div class="flex-grow bg-white border border-gray-200 rounded-full h-2.5 overflow-hidden"><div class="bg-blue-300 h-2.5 rounded-full group-hover:bg-blue-500 transition-colors" style="width: 1.4%; min-width: 4px;"></div></div><span class="w-8 text-right text-xs font-bold text-gray-700">13</span></div>
+                                <div class="flex items-center gap-3 group"><span class="w-6 text-xs font-bold text-gray-500">AL</span><div class="flex-grow bg-white border border-gray-200 rounded-full h-2.5 overflow-hidden"><div class="bg-blue-300 h-2.5 rounded-full group-hover:bg-blue-500 transition-colors" style="width: 1.1%; min-width: 4px;"></div></div><span class="w-8 text-right text-xs font-bold text-gray-700">10</span></div>
+                                <div class="flex items-center gap-3 group"><span class="w-6 text-xs font-bold text-gray-500">AM</span><div class="flex-grow bg-white border border-gray-200 rounded-full h-2.5 overflow-hidden"><div class="bg-blue-300 h-2.5 rounded-full group-hover:bg-blue-500 transition-colors" style="width: 1.1%; min-width: 4px;"></div></div><span class="w-8 text-right text-xs font-bold text-gray-700">10</span></div>
+                                <div class="flex items-center gap-3 group"><span class="w-6 text-xs font-bold text-gray-500">PE</span><div class="flex-grow bg-white border border-gray-200 rounded-full h-2.5 overflow-hidden"><div class="bg-blue-300 h-2.5 rounded-full group-hover:bg-blue-500 transition-colors" style="width: 1.1%; min-width: 4px;"></div></div><span class="w-8 text-right text-xs font-bold text-gray-700">10</span></div>
+                                <div class="flex items-center gap-3 group"><span class="w-6 text-xs font-bold text-gray-500">CE</span><div class="flex-grow bg-white border border-gray-200 rounded-full h-2.5 overflow-hidden"><div class="bg-blue-300 h-2.5 rounded-full group-hover:bg-blue-500 transition-colors" style="width: 1.1%; min-width: 4px;"></div></div><span class="w-8 text-right text-xs font-bold text-gray-700">10</span></div>
+                                <div class="flex items-center gap-3 group"><span class="w-6 text-xs font-bold text-gray-500">MS</span><div class="flex-grow bg-white border border-gray-200 rounded-full h-2.5 overflow-hidden"><div class="bg-blue-200 h-2.5 rounded-full group-hover:bg-blue-400 transition-colors" style="width: 0.8%; min-width: 4px;"></div></div><span class="w-8 text-right text-xs font-bold text-gray-700">8</span></div>
+                                <div class="flex items-center gap-3 group"><span class="w-6 text-xs font-bold text-gray-500">ES</span><div class="flex-grow bg-white border border-gray-200 rounded-full h-2.5 overflow-hidden"><div class="bg-blue-200 h-2.5 rounded-full group-hover:bg-blue-400 transition-colors" style="width: 0.8%; min-width: 4px;"></div></div><span class="w-8 text-right text-xs font-bold text-gray-700">8</span></div>
+                                <div class="flex items-center gap-3 group"><span class="w-6 text-xs font-bold text-gray-500">RN</span><div class="flex-grow bg-white border border-gray-200 rounded-full h-2.5 overflow-hidden"><div class="bg-blue-200 h-2.5 rounded-full group-hover:bg-blue-400 transition-colors" style="width: 0.7%; min-width: 4px;"></div></div><span class="w-8 text-right text-xs font-bold text-gray-700">7</span></div>
+                                <div class="flex items-center gap-3 group"><span class="w-6 text-xs font-bold text-gray-500">MA</span><div class="flex-grow bg-white border border-gray-200 rounded-full h-2.5 overflow-hidden"><div class="bg-blue-200 h-2.5 rounded-full group-hover:bg-blue-400 transition-colors" style="width: 0.7%; min-width: 4px;"></div></div><span class="w-8 text-right text-xs font-bold text-gray-700">7</span></div>
+                                <div class="flex items-center gap-3 group"><span class="w-6 text-xs font-bold text-gray-500">PA</span><div class="flex-grow bg-white border border-gray-200 rounded-full h-2.5 overflow-hidden"><div class="bg-blue-200 h-2.5 rounded-full group-hover:bg-blue-400 transition-colors" style="width: 0.6%; min-width: 4px;"></div></div><span class="w-8 text-right text-xs font-bold text-gray-700">6</span></div>
+                                <div class="flex items-center gap-3 group"><span class="w-6 text-xs font-bold text-gray-500">MT</span><div class="flex-grow bg-white border border-gray-200 rounded-full h-2.5 overflow-hidden"><div class="bg-blue-200 h-2.5 rounded-full group-hover:bg-blue-400 transition-colors" style="width: 0.5%; min-width: 4px;"></div></div><span class="w-8 text-right text-xs font-bold text-gray-700">5</span></div>
+                                <div class="flex items-center gap-3 group"><span class="w-6 text-xs font-bold text-gray-500">DF</span><div class="flex-grow bg-white border border-gray-200 rounded-full h-2.5 overflow-hidden"><div class="bg-blue-200 h-2.5 rounded-full group-hover:bg-blue-400 transition-colors" style="width: 0.5%; min-width: 4px;"></div></div><span class="w-8 text-right text-xs font-bold text-gray-700">5</span></div>
+                                <div class="flex items-center gap-3 group"><span class="w-6 text-xs font-bold text-gray-500">PI</span><div class="flex-grow bg-white border border-gray-200 rounded-full h-2.5 overflow-hidden"><div class="bg-blue-200 h-2.5 rounded-full group-hover:bg-blue-400 transition-colors" style="width: 0.5%; min-width: 4px;"></div></div><span class="w-8 text-right text-xs font-bold text-gray-700">5</span></div>
+                                <div class="flex items-center gap-3 group"><span class="w-6 text-xs font-bold text-gray-500">AC</span><div class="flex-grow bg-white border border-gray-200 rounded-full h-2.5 overflow-hidden"><div class="bg-blue-200 h-2.5 rounded-full group-hover:bg-blue-400 transition-colors" style="width: 0.3%; min-width: 4px;"></div></div><span class="w-8 text-right text-xs font-bold text-gray-700">3</span></div>
+                                <div class="flex items-center gap-3 group"><span class="w-6 text-xs font-bold text-gray-500">PB</span><div class="flex-grow bg-white border border-gray-200 rounded-full h-2.5 overflow-hidden"><div class="bg-blue-200 h-2.5 rounded-full group-hover:bg-blue-400 transition-colors" style="width: 0.2%; min-width: 4px;"></div></div><span class="w-8 text-right text-xs font-bold text-gray-700">2</span></div>
+                                <div class="flex items-center gap-3 group"><span class="w-6 text-xs font-bold text-gray-500">RO</span><div class="flex-grow bg-white border border-gray-200 rounded-full h-2.5 overflow-hidden"><div class="bg-blue-200 h-2.5 rounded-full group-hover:bg-blue-400 transition-colors" style="width: 0.1%; min-width: 4px;"></div></div><span class="w-8 text-right text-xs font-bold text-gray-700">1</span></div>
+                                <div class="flex items-center gap-3 group"><span class="w-6 text-xs font-bold text-gray-500">TO</span><div class="flex-grow bg-white border border-gray-200 rounded-full h-2.5 overflow-hidden"><div class="bg-blue-200 h-2.5 rounded-full group-hover:bg-blue-400 transition-colors" style="width: 0.1%; min-width: 4px;"></div></div><span class="w-8 text-right text-xs font-bold text-gray-700">1</span></div>
+                            </div>
+                        </div>
+
+                        <!-- Gráfico: Bloqueio de Restaurante -->
+                        <div class="bg-slate-50 p-5 rounded-xl border border-gray-100 flex flex-col h-80">
+                            <h4 class="font-semibold text-gray-800 mb-4 flex items-center gap-3">
+                                <div class="w-8 h-8 rounded-full bg-orange-100 text-orange-600 flex items-center justify-center shadow-sm">
+                                    <i class="fa-solid fa-store"></i>
+                                </div>
+                                Bloqueio de Restaurante
+                            </h4>
+                            <div class="overflow-y-auto custom-scrollbar pr-3 space-y-3 flex-grow">
+                                <div class="flex items-center gap-3 group"><span class="w-6 text-xs font-bold text-gray-500">SP</span><div class="flex-grow bg-white border border-gray-200 rounded-full h-2.5 overflow-hidden"><div class="bg-orange-500 h-2.5 rounded-full group-hover:bg-orange-600 transition-colors" style="width: 100%; min-width: 4px;"></div></div><span class="w-8 text-right text-xs font-bold text-gray-700">50</span></div>
+                                <div class="flex items-center gap-3 group"><span class="w-6 text-xs font-bold text-gray-500">RJ</span><div class="flex-grow bg-white border border-gray-200 rounded-full h-2.5 overflow-hidden"><div class="bg-orange-400 h-2.5 rounded-full group-hover:bg-orange-600 transition-colors" style="width: 40%; min-width: 4px;"></div></div><span class="w-8 text-right text-xs font-bold text-gray-700">20</span></div>
+                                <div class="flex items-center gap-3 group"><span class="w-6 text-xs font-bold text-gray-500">BA</span><div class="flex-grow bg-white border border-gray-200 rounded-full h-2.5 overflow-hidden"><div class="bg-orange-300 h-2.5 rounded-full group-hover:bg-orange-500 transition-colors" style="width: 20%; min-width: 4px;"></div></div><span class="w-8 text-right text-xs font-bold text-gray-700">10</span></div>
+                                <div class="flex items-center gap-3 group"><span class="w-6 text-xs font-bold text-gray-500">MG</span><div class="flex-grow bg-white border border-gray-200 rounded-full h-2.5 overflow-hidden"><div class="bg-orange-300 h-2.5 rounded-full group-hover:bg-orange-500 transition-colors" style="width: 14%; min-width: 4px;"></div></div><span class="w-8 text-right text-xs font-bold text-gray-700">7</span></div>
+                                <div class="flex items-center gap-3 group"><span class="w-6 text-xs font-bold text-gray-500">GO</span><div class="flex-grow bg-white border border-gray-200 rounded-full h-2.5 overflow-hidden"><div class="bg-orange-200 h-2.5 rounded-full group-hover:bg-orange-400 transition-colors" style="width: 10%; min-width: 4px;"></div></div><span class="w-8 text-right text-xs font-bold text-gray-700">5</span></div>
+                                <div class="flex items-center gap-3 group"><span class="w-6 text-xs font-bold text-gray-500">CE</span><div class="flex-grow bg-white border border-gray-200 rounded-full h-2.5 overflow-hidden"><div class="bg-orange-200 h-2.5 rounded-full group-hover:bg-orange-400 transition-colors" style="width: 10%; min-width: 4px;"></div></div><span class="w-8 text-right text-xs font-bold text-gray-700">5</span></div>
+                                <div class="flex items-center gap-3 group"><span class="w-6 text-xs font-bold text-gray-500">PB</span><div class="flex-grow bg-white border border-gray-200 rounded-full h-2.5 overflow-hidden"><div class="bg-orange-200 h-2.5 rounded-full group-hover:bg-orange-400 transition-colors" style="width: 10%; min-width: 4px;"></div></div><span class="w-8 text-right text-xs font-bold text-gray-700">5</span></div>
+                                <div class="flex items-center gap-3 group"><span class="w-6 text-xs font-bold text-gray-500">SE</span><div class="flex-grow bg-white border border-gray-200 rounded-full h-2.5 overflow-hidden"><div class="bg-orange-200 h-2.5 rounded-full group-hover:bg-orange-400 transition-colors" style="width: 10%; min-width: 4px;"></div></div><span class="w-8 text-right text-xs font-bold text-gray-700">5</span></div>
+                                <div class="flex items-center gap-3 group"><span class="w-6 text-xs font-bold text-gray-500">RS</span><div class="flex-grow bg-white border border-gray-200 rounded-full h-2.5 overflow-hidden"><div class="bg-orange-200 h-2.5 rounded-full group-hover:bg-orange-400 transition-colors" style="width: 10%; min-width: 4px;"></div></div><span class="w-8 text-right text-xs font-bold text-gray-700">5</span></div>
+                                <div class="flex items-center gap-3 group"><span class="w-6 text-xs font-bold text-gray-500">PR</span><div class="flex-grow bg-white border border-gray-200 rounded-full h-2.5 overflow-hidden"><div class="bg-orange-200 h-2.5 rounded-full group-hover:bg-orange-400 transition-colors" style="width: 10%; min-width: 4px;"></div></div><span class="w-8 text-right text-xs font-bold text-gray-700">5</span></div>
+                                <div class="flex items-center gap-3 group"><span class="w-6 text-xs font-bold text-gray-500">PE</span><div class="flex-grow bg-white border border-gray-200 rounded-full h-2.5 overflow-hidden"><div class="bg-orange-200 h-2.5 rounded-full group-hover:bg-orange-400 transition-colors" style="width: 10%; min-width: 4px;"></div></div><span class="w-8 text-right text-xs font-bold text-gray-700">5</span></div>
+                                <div class="flex items-center gap-3 group"><span class="w-6 text-xs font-bold text-gray-500">AM</span><div class="flex-grow bg-white border border-gray-200 rounded-full h-2.5 overflow-hidden"><div class="bg-orange-200 h-2.5 rounded-full group-hover:bg-orange-400 transition-colors" style="width: 8%; min-width: 4px;"></div></div><span class="w-8 text-right text-xs font-bold text-gray-700">4</span></div>
+                                <div class="flex items-center gap-3 group"><span class="w-6 text-xs font-bold text-gray-500">DF</span><div class="flex-grow bg-white border border-gray-200 rounded-full h-2.5 overflow-hidden"><div class="bg-orange-100 h-2.5 rounded-full group-hover:bg-orange-300 transition-colors" style="width: 4%; min-width: 4px;"></div></div><span class="w-8 text-right text-xs font-bold text-gray-700">2</span></div>
+                                <div class="flex items-center gap-3 group"><span class="w-6 text-xs font-bold text-gray-500">ES</span><div class="flex-grow bg-white border border-gray-200 rounded-full h-2.5 overflow-hidden"><div class="bg-orange-100 h-2.5 rounded-full group-hover:bg-orange-300 transition-colors" style="width: 4%; min-width: 4px;"></div></div><span class="w-8 text-right text-xs font-bold text-gray-700">2</span></div>
+                            </div>
+                        </div>
+
+                        <!-- Gráfico: Problemas com entrega -->
+                        <div class="bg-slate-50 p-5 rounded-xl border border-gray-100 flex flex-col h-80">
+                            <h4 class="font-semibold text-gray-800 mb-4 flex items-center gap-3">
+                                <div class="w-8 h-8 rounded-full bg-green-100 text-green-600 flex items-center justify-center shadow-sm">
+                                    <i class="fa-solid fa-motorcycle"></i>
+                                </div>
+                                Problemas com entrega
+                            </h4>
+                            <div class="overflow-y-auto custom-scrollbar pr-3 space-y-3 flex-grow">
+                                <div class="flex items-center gap-3 group"><span class="w-6 text-xs font-bold text-gray-500">SP</span><div class="flex-grow bg-white border border-gray-200 rounded-full h-2.5 overflow-hidden"><div class="bg-green-500 h-2.5 rounded-full group-hover:bg-green-600 transition-colors" style="width: 100%; min-width: 4px;"></div></div><span class="w-8 text-right text-xs font-bold text-gray-700">50</span></div>
+                                <div class="flex items-center gap-3 group"><span class="w-6 text-xs font-bold text-gray-500">BA</span><div class="flex-grow bg-white border border-gray-200 rounded-full h-2.5 overflow-hidden"><div class="bg-green-400 h-2.5 rounded-full group-hover:bg-green-600 transition-colors" style="width: 20%; min-width: 4px;"></div></div><span class="w-8 text-right text-xs font-bold text-gray-700">10</span></div>
+                                <div class="flex items-center gap-3 group"><span class="w-6 text-xs font-bold text-gray-500">RJ</span><div class="flex-grow bg-white border border-gray-200 rounded-full h-2.5 overflow-hidden"><div class="bg-green-400 h-2.5 rounded-full group-hover:bg-green-600 transition-colors" style="width: 20%; min-width: 4px;"></div></div><span class="w-8 text-right text-xs font-bold text-gray-700">10</span></div>
+                                <div class="flex items-center gap-3 group"><span class="w-6 text-xs font-bold text-gray-500">MG</span><div class="flex-grow bg-white border border-gray-200 rounded-full h-2.5 overflow-hidden"><div class="bg-green-300 h-2.5 rounded-full group-hover:bg-green-500 transition-colors" style="width: 10%; min-width: 4px;"></div></div><span class="w-8 text-right text-xs font-bold text-gray-700">5</span></div>
+                                <div class="flex items-center gap-3 group"><span class="w-6 text-xs font-bold text-gray-500">CE</span><div class="flex-grow bg-white border border-gray-200 rounded-full h-2.5 overflow-hidden"><div class="bg-green-300 h-2.5 rounded-full group-hover:bg-green-500 transition-colors" style="width: 10%; min-width: 4px;"></div></div><span class="w-8 text-right text-xs font-bold text-gray-700">5</span></div>
+                                <div class="flex items-center gap-3 group"><span class="w-6 text-xs font-bold text-gray-500">RS</span><div class="flex-grow bg-white border border-gray-200 rounded-full h-2.5 overflow-hidden"><div class="bg-green-300 h-2.5 rounded-full group-hover:bg-green-500 transition-colors" style="width: 10%; min-width: 4px;"></div></div><span class="w-8 text-right text-xs font-bold text-gray-700">5</span></div>
+                                <div class="flex items-center gap-3 group"><span class="w-6 text-xs font-bold text-gray-500">PR</span><div class="flex-grow bg-white border border-gray-200 rounded-full h-2.5 overflow-hidden"><div class="bg-green-200 h-2.5 rounded-full group-hover:bg-green-400 transition-colors" style="width: 6%; min-width: 4px;"></div></div><span class="w-8 text-right text-xs font-bold text-gray-700">3</span></div>
+                                <div class="flex items-center gap-3 group"><span class="w-6 text-xs font-bold text-gray-500">GO</span><div class="flex-grow bg-white border border-gray-200 rounded-full h-2.5 overflow-hidden"><div class="bg-green-200 h-2.5 rounded-full group-hover:bg-green-400 transition-colors" style="width: 4%; min-width: 4px;"></div></div><span class="w-8 text-right text-xs font-bold text-gray-700">2</span></div>
+                                <div class="flex items-center gap-3 group"><span class="w-6 text-xs font-bold text-gray-500">PE</span><div class="flex-grow bg-white border border-gray-200 rounded-full h-2.5 overflow-hidden"><div class="bg-green-200 h-2.5 rounded-full group-hover:bg-green-400 transition-colors" style="width: 4%; min-width: 4px;"></div></div><span class="w-8 text-right text-xs font-bold text-gray-700">2</span></div>
+                            </div>
+                        </div>
+
+                        <!-- Gráfico: Seguro -->
+                        <div class="bg-slate-50 p-5 rounded-xl border border-gray-100 flex flex-col h-80">
+                            <h4 class="font-semibold text-gray-800 mb-4 flex items-center gap-3">
+                                <div class="w-8 h-8 rounded-full bg-purple-100 text-purple-600 flex items-center justify-center shadow-sm">
+                                    <i class="fa-solid fa-shield-halved"></i>
+                                </div>
+                                Seguro
+                            </h4>
+                            <div class="overflow-y-auto custom-scrollbar pr-3 space-y-3 flex-grow">
+                                <div class="flex items-center gap-3 group"><span class="w-6 text-xs font-bold text-gray-500">SP</span><div class="flex-grow bg-white border border-gray-200 rounded-full h-2.5 overflow-hidden"><div class="bg-purple-500 h-2.5 rounded-full group-hover:bg-purple-600 transition-colors" style="width: 100%; min-width: 4px;"></div></div><span class="w-8 text-right text-xs font-bold text-gray-700">50</span></div>
+                                <div class="flex items-center gap-3 group"><span class="w-6 text-xs font-bold text-gray-500">BA</span><div class="flex-grow bg-white border border-gray-200 rounded-full h-2.5 overflow-hidden"><div class="bg-purple-400 h-2.5 rounded-full group-hover:bg-purple-600 transition-colors" style="width: 20%; min-width: 4px;"></div></div><span class="w-8 text-right text-xs font-bold text-gray-700">10</span></div>
+                                <div class="flex items-center gap-3 group"><span class="w-6 text-xs font-bold text-gray-500">RJ</span><div class="flex-grow bg-white border border-gray-200 rounded-full h-2.5 overflow-hidden"><div class="bg-purple-400 h-2.5 rounded-full group-hover:bg-purple-600 transition-colors" style="width: 20%; min-width: 4px;"></div></div><span class="w-8 text-right text-xs font-bold text-gray-700">10</span></div>
+                                <div class="flex items-center gap-3 group"><span class="w-6 text-xs font-bold text-gray-500">MG</span><div class="flex-grow bg-white border border-gray-200 rounded-full h-2.5 overflow-hidden"><div class="bg-purple-300 h-2.5 rounded-full group-hover:bg-purple-500 transition-colors" style="width: 10%; min-width: 4px;"></div></div><span class="w-8 text-right text-xs font-bold text-gray-700">5</span></div>
+                                <div class="flex items-center gap-3 group"><span class="w-6 text-xs font-bold text-gray-500">CE</span><div class="flex-grow bg-white border border-gray-200 rounded-full h-2.5 overflow-hidden"><div class="bg-purple-300 h-2.5 rounded-full group-hover:bg-purple-500 transition-colors" style="width: 10%; min-width: 4px;"></div></div><span class="w-8 text-right text-xs font-bold text-gray-700">5</span></div>
+                                <div class="flex items-center gap-3 group"><span class="w-6 text-xs font-bold text-gray-500">ES</span><div class="flex-grow bg-white border border-gray-200 rounded-full h-2.5 overflow-hidden"><div class="bg-purple-200 h-2.5 rounded-full group-hover:bg-purple-400 transition-colors" style="width: 2%; min-width: 4px;"></div></div><span class="w-8 text-right text-xs font-bold text-gray-700">1</span></div>
+                                <div class="flex items-center gap-3 group"><span class="w-6 text-xs font-bold text-gray-500">RS</span><div class="flex-grow bg-white border border-gray-200 rounded-full h-2.5 overflow-hidden"><div class="bg-purple-200 h-2.5 rounded-full group-hover:bg-purple-400 transition-colors" style="width: 2%; min-width: 4px;"></div></div><span class="w-8 text-right text-xs font-bold text-gray-700">1</span></div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+                <!-- Outros Dados e Equipe -->
+                <div class="grid md:grid-cols-2 gap-8">
+                    <!-- Informações Adicionais -->
+                    <div class="bg-white p-8 rounded-2xl shadow-sm border border-gray-100">
+                        <h3 class="text-lg font-bold mb-4 text-slate-800 border-l-4 border-slate-400 pl-4">Informações Adicionais</h3>
+                        <ul class="space-y-4 text-sm text-gray-600">
+                            <li class="bg-gray-50 p-3 rounded">
+                                <span class="font-bold text-gray-800 block mb-1">Sustentação Oral</span>
+                                TOTAL: 1 = Não tivemos em abril
+                            </li>
+                            <li class="bg-gray-50 p-3 rounded">
+                                <span class="font-bold text-gray-800 block mb-1">Estado / Quantidade (Branco)</span>
+                                BA, SP, MA, PE, RJ, PB, MG, ES,
+                            </li>
+                            <li class="bg-gray-50 p-3 rounded">
+                                <span class="font-bold text-gray-800 block mb-1">Quantidade por objetos (Branco)</span>
+                                EX: Objeto x: | Objeto Y:
+                            </li>
+                        </ul>
+                    </div>
+
+                    <!-- Equipe e RH -->
+                    <div class="bg-white p-8 rounded-2xl shadow-sm border border-gray-100">
+                        <h3 class="text-lg font-bold mb-4 text-slate-800 border-l-4 border-slate-400 pl-4">Equipe e RH</h3>
+                        <div class="space-y-4 text-sm text-gray-600">
+                            <div>
+                                <span class="font-bold text-gray-800 block mb-2">Organograma da Equipe:</span>
+                                <ul class="list-disc pl-5 space-y-1">
+                                    <li>Silvio – Coordenador</li>
+                                    <li>Igor – Liderança</li>
+                                    <li>Danielle – Advogada</li>
+                                    <li>Josimar - Estagiário</li>
+                                </ul>
+                            </div>
+                            <div class="pt-2 border-t">
+                                <span class="font-bold text-gray-800 block mb-1">Turnover:</span>
+                                Sem saídas
+                            </div>
+                            <div class="pt-2 border-t">
+                                <span class="font-bold text-gray-800 block mb-1">Pessoas em Treinamento / Tempo de Novatos:</span>
+                                Advogado – 2 meses
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="bg-white border-t border-gray-100 py-8">
+        <div class="max-w-7xl mx-auto px-4 flex flex-col md:flex-row justify-between items-center text-gray-400 text-xs">
+            <p>&copy; Relatório iFood</p>
+            <p class="mt-2 md:mt-0 font-bold">CONFIDENCIAL</p>
+        </div>
+    </footer>
+
+    <script>
+        function showSection(sectionId) {
+            // Esconde todas as seções
+            document.querySelectorAll('.content-section').forEach(section => {
+                section.classList.remove('active');
+            });
+            
+            // Mostra a seção desejada
+            const target = document.getElementById(sectionId);
+            if (target) {
+                target.classList.add('active');
+            }
+
+            // Atualiza os estilos das abas de navegação
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                btn.classList.remove('tab-active');
+            });
+            const activeBtn = document.getElementById('btn-' + sectionId);
+            if (activeBtn) {
+                activeBtn.classList.add('tab-active');
+            }
+
+            // Rola suavemente para o topo ao trocar de aba
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+    </script>
+</body>
+</html>
